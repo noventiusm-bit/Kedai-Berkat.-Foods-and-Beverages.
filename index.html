@@ -66,9 +66,29 @@
         /* Footer */
         footer { background: #333; color: white; text-align: center; padding: 20px 0; }
         
-        /* Responsive */
-        @media (max-width: 768px) { nav ul { flex-direction: column; } .hero h1 { font-size: 2em; } header .container { flex-direction: column; } header .name, header .info, nav { text-align: center; flex: none; } }
-        
+        /* Responsive Media Queries */
+        @media (max-width: 1024px) { /* Tablet */
+            .hero h1 { font-size: 2.5rem; }
+            .cards { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } /* Lebih kecil di tablet */
+        }
+        @media (max-width: 768px) { /* Mobile besar */
+            nav ul { flex-direction: column; align-items: center; }
+            nav ul li { margin: 0.5rem 0; } /* Margin vertikal untuk mobile */
+            .hero { height: 20rem; margin-top: 5rem; } /* Sesuaikan tinggi */
+            .hero h1 { font-size: 2rem; }
+            .hero h3 { font-size: 1rem; }
+            .cta-button { font-size: 1rem; padding: 0.75rem 1.5rem; }
+            .cards { grid-template-columns: 1fr; } /* Satu kolom di mobile */
+            .menu h2, .menu h3 { font-size: 1.5rem; }
+        }
+        @media (max-width: 480px) { /* Mobile kecil */
+            .hero h1 { font-size: 1.8rem; }
+            .hero h3 { font-size: 0.9rem; }
+            .cta-button { font-size: 0.9rem; padding: 0.625rem 1.25rem; }
+            .card img { height: 10rem; } /* Gambar lebih kecil */
+            .card-content { padding: 0.75rem; }
+            header .info { font-size: 0.8rem; }
+        }        
         /* Hidden sections for multi-page simulation */
         .page { display: none; }
         .page.active { display: block; }
